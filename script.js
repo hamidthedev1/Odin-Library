@@ -1,4 +1,5 @@
 const myLibrary = [];
+const container = document.querySelector("#library");
 
 function Book(title, author,pages,read){
     if(!new.target) {
@@ -11,12 +12,13 @@ function Book(title, author,pages,read){
     this.read = read;
 }
 
-Book.prototype.info = function(){
+Book.prototype.info = function() {
      const readText = (this.read) ? "has been read" : "not read yet";
     return `${this.title} by ${this.author}, ${this.pages} pages, ${readText}`;
+    
     }
 
-function addBookToLibrary(title, author, pages, read){
+function addBookToLibrary(title, author, pages, read) {
     const book = new Book(title, author, pages, read);
     myLibrary.push(book)
 }
@@ -24,4 +26,30 @@ addBookToLibrary("The Hobbit", "J.R.R. Tolkien", 295, false)
 addBookToLibrary("The Mountain is You", "Brianna", 241, true)
 addBookToLibrary("Do It Today", "Unknown", 188, true)
 console.log(myLibrary);
-console.log(myLibrary[2].info())
+
+// display the data into the page
+// helper function
+function createTextElement(tagName, text) {
+  const el = document.createElement(tagName);
+  el.textContent = text;
+  return el;
+}
+
+function displayBooks(){
+  container.textContent = "";
+
+  myLibrary.forEach((book)=>{
+  const card = document.createElement('div');
+  card.classList.add("book-card");
+  card.dataset.id = book.id; // links DOM ↔ book object
+
+card.append(
+  createTextElement("h3", book.title),
+  createTextElement("p", `By ${book.author}`),
+  createTextElement("p", `${book.pages} pages`),
+  createTextElement("p", book.read ? "read" : "not read")
+);
+   container.appendChild(card);
+  });
+}
+displayBooks();
