@@ -1,5 +1,9 @@
 const myLibrary = [];
 const container = document.querySelector("#library");
+const addNewBook = document.querySelector("#new-book-btn")
+const dialog = document.querySelector("#new-book-dialog");
+const addBook = document.querySelector("#add-book");
+const cancelButton = document.querySelector("#cancel-btn");
 
 function Book(title, author,pages,read){
     if(!new.target) {
@@ -53,3 +57,14 @@ card.append(
   });
 }
 displayBooks();
+
+// add new books
+
+addNewBook.addEventListener("click", ()=>{
+  dialog.showModal();
+  // dialog.show()
+
+});
+cancelButton.addEventListener("click", ()=>{
+  dialog.close();
+})
