@@ -2,9 +2,11 @@ const myLibrary = [];
 const container = document.querySelector("#library");
 const addNewBook = document.querySelector("#new-book-btn")
 const dialog = document.querySelector("#new-book-dialog");
+const form = document.querySelector("#form");
 const addBook = document.querySelector("#add-book");
 const cancelButton = document.querySelector("#cancel-btn");
-
+ 
+//constructor function
 function Book(title, author,pages,read){
     if(!new.target) {
         throw Error ("You must use 'new' key word");
@@ -62,9 +64,25 @@ displayBooks();
 
 addNewBook.addEventListener("click", ()=>{
   dialog.showModal();
-  // dialog.show()
-
 });
+
 cancelButton.addEventListener("click", ()=>{
   dialog.close();
+});
+
+form.addEventListener("submit", (event)=>{
+  event.preventDefault();
+   const data = new FormData(form);
+   
+  addBookToLibrary(
+    data.get("title"),
+    data.get("author"),
+    Number(data.get("pages")),
+    data.get("read") === "on"
+  );
+
+  form.reset();
+  dialog.close();
+  displayBooks();
+
 })
