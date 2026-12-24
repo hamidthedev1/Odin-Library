@@ -17,10 +17,13 @@ function Book(title, author,pages,read){
     this.read = read;
 }
 
+Book.prototype.toggleRead = function() {
+  this.read = !this.read;
+};
+
 Book.prototype.info = function() {
      const readText = (this.read) ? "has been read" : "not read yet";
     return `${this.title} by ${this.author}, ${this.pages} pages, ${readText}`;
-    
     }
 
 function addBookToLibrary(title, author, pages, read) {
@@ -46,16 +49,24 @@ function displayBooks(){
   myLibrary.forEach((book)=>{
   const card = document.createElement('div');
   card.classList.add("book-card");
+
   card.dataset.id = book.id; // links DOM ↔ book object
   const removeBtn = createTextElement("button", "Remove");
   removeBtn.classList.add("remove-btn");
+
+      const toggleBtn = createTextElement(
+      "button",
+      book.read ? "Read" : "Not read yet"   // label reflects current state
+    );
+    toggleBtn.classList.add("toggle-btn");
 
 card.append(
   createTextElement("h3", book.title),
   createTextElement("p", `By ${book.author}`),
   createTextElement("p", `${book.pages} pages`),
   createTextElement("p", book.read ? "read" : "not read"),
-  removeBtn
+  removeBtn,
+  toggleBtn
 );
    container.appendChild(card);
 
@@ -100,6 +111,20 @@ if (!removeBtn) return;
 
   const index = myLibrary.findIndex(book => book.id === id);
   if (index !== -1) myLibrary.splice(index, 1);
+  displayBooks(); 
+  
+});
 
-  displayBooks(); // re-render from source of truth
+//toggle read status
+container.addEventListener("click", (event) => {
+  if (!event.target.classList.contains("toggle-btn")) return;
+
+  const card = event.target.closest(".book-card");
+  const id = card.dataset.id;
+
+  const book = myLibrary.find(book => book.id === id);
+  if (!book) return;
+
+  book.toggleRead();  
+  displayBooks();     
 });
