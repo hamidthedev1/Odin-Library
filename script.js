@@ -53,21 +53,25 @@ function displayBooks(){
   card.dataset.id = book.id; // links DOM ↔ book object
   const removeBtn = createTextElement("button", "Remove");
   removeBtn.classList.add("remove-btn");
+  const cardActions = createTextElement("div")
+  cardActions.classList.add("card-actions");
+  
+  const toggleBtn = createTextElement(
+    "button",
+    book.read ? "Read" : "Not read yet"   // label reflects current state
+  );
+  toggleBtn.classList.add("toggle-btn");
 
-   const toggleBtn = createTextElement(
-      "button",
-      book.read ? "Read" : "Not read yet"   // label reflects current state
-    );
-    toggleBtn.classList.add("toggle-btn");
-
-card.append(
-  createTextElement("h3", book.title),
-  createTextElement("p", `By ${book.author}`),
-  createTextElement("p", `${book.pages} pages`),
-  createTextElement("p", book.read ? "read" : "not read"),
-  removeBtn,
-  toggleBtn
-);
+  cardActions.append(removeBtn,
+  toggleBtn)
+  
+  card.append(
+    createTextElement("h3", book.title),
+    createTextElement("p", `By ${book.author}`),
+    createTextElement("p", `${book.pages} pages`),
+    createTextElement("p", book.read ? "read" : "not read"),
+    cardActions
+  );
    container.appendChild(card);
 
   });
