@@ -46,7 +46,7 @@ function createTextElement(tagName, text) {
 function displayBooks(){
   container.textContent = "";
 
-  myLibrary.forEach((book)=>{
+  myLibrary.forEach((book)=> {
   const card = document.createElement('div');
   card.classList.add("book-card");
 
@@ -54,7 +54,7 @@ function displayBooks(){
   const removeBtn = createTextElement("button", "Remove");
   removeBtn.classList.add("remove-btn");
 
-      const toggleBtn = createTextElement(
+   const toggleBtn = createTextElement(
       "button",
       book.read ? "Read" : "Not read yet"   // label reflects current state
     );
@@ -74,17 +74,17 @@ card.append(
 }
 displayBooks();
 
-// add new books
-
+// show modal 
 addNewBook.addEventListener("click", ()=>{
   dialog.showModal();
 });
-
+//close modal
 cancelButton.addEventListener("click", ()=>{
   dialog.close();
   form.reset()
 });
 
+//collect book info
 form.addEventListener("submit", (event)=>{
   event.preventDefault();
    const data = new FormData(form);
@@ -101,30 +101,23 @@ form.addEventListener("submit", (event)=>{
   displayBooks();
 });
 
-// remove book from the list
+// Remove book from the list and toggle read status
 container.addEventListener("click", (event) => {
-  const removeBtn = event.target.closest(".remove-btn");
-if (!removeBtn) return;
-
   const card = event.target.closest(".book-card");
+if (!card) return;
   const id = card.dataset.id;
 
-  const index = myLibrary.findIndex(book => book.id === id);
-  if (index !== -1) myLibrary.splice(index, 1);
-  displayBooks(); 
-  
-});
+  if( event.target.closest(".remove-btn")){
+    const index = myLibrary.findIndex((book) => book.id === id);
+    if (index !== -1) myLibrary.splice(index, 1);
+    displayBooks(); 
+  }
 
-//toggle read status
-container.addEventListener("click", (event) => {
-  if (!event.target.classList.contains("toggle-btn")) return;
-
-  const card = event.target.closest(".book-card");
-  const id = card.dataset.id;
-
-  const book = myLibrary.find(book => book.id === id);
-  if (!book) return;
-
+  else if( event.target.closest(".toggle-btn")){
+    const book = myLibrary.find(book => book.id === id);
+   if (!book) return;
   book.toggleRead();  
-  displayBooks();     
+  displayBooks();  
+  }
 });
+
