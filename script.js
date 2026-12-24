@@ -3,7 +3,6 @@ const container = document.querySelector("#library");
 const addNewBook = document.querySelector("#new-book-btn")
 const dialog = document.querySelector("#new-book-dialog");
 const form = document.querySelector("#form");
-const addBook = document.querySelector("#add-book");
 const cancelButton = document.querySelector("#cancel-btn");
  
 //constructor function
@@ -48,14 +47,18 @@ function displayBooks(){
   const card = document.createElement('div');
   card.classList.add("book-card");
   card.dataset.id = book.id; // links DOM ↔ book object
+  const removeBtn = createTextElement("button", "Remove");
+  removeBtn.classList.add("remove-btn");
 
 card.append(
   createTextElement("h3", book.title),
   createTextElement("p", `By ${book.author}`),
   createTextElement("p", `${book.pages} pages`),
-  createTextElement("p", book.read ? "read" : "not read")
+  createTextElement("p", book.read ? "read" : "not read"),
+  removeBtn
 );
    container.appendChild(card);
+
   });
 }
 displayBooks();
@@ -68,6 +71,7 @@ addNewBook.addEventListener("click", ()=>{
 
 cancelButton.addEventListener("click", ()=>{
   dialog.close();
+  form.reset()
 });
 
 form.addEventListener("submit", (event)=>{
@@ -84,5 +88,18 @@ form.addEventListener("submit", (event)=>{
   form.reset();
   dialog.close();
   displayBooks();
+});
 
-})
+// remove book from the list
+container.addEventListener("click", (event) => {
+  const removeBtn = event.target.closest(".remove-btn");
+if (!removeBtn) return;
+
+  const card = event.target.closest(".book-card");
+  const id = card.dataset.id;
+
+  const index = myLibrary.findIndex(book => book.id === id);
+  if (index !== -1) myLibrary.splice(index, 1);
+
+  displayBooks(); // re-render from source of truth
+});

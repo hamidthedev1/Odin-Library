@@ -4,3 +4,19 @@
     border: 1px solid gray;
     border-radius: 5px;
 }
+
+dialog[open] form {
+    width: min(90vw, 400px);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+input {
+    padding: 10px;
+    border: 1px solid gray;
+    border-radius: 5px;
+}
+input:active{
+    border:1px solid skyblue;
+}
